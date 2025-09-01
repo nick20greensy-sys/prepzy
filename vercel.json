@@ -1,0 +1,12 @@
+{
+  "regions": ["syd1"],
+  "functions": {
+    "api/**": {
+      "regions": ["syd1"],
+      "runtime": "nodejs20.x"
+    }
+  },
+  "crons": [
+    { "path": "/api/health", "schedule": "0 */6 * * *" }
+  ]
+}
