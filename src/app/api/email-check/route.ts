@@ -9,10 +9,7 @@ export async function POST() {
       host: process.env.SMTP_HOST,
       port: Number(process.env.SMTP_PORT || 587),
       secure: false,
-      auth: {
-        user: process.env.SMTP_USER!,
-        pass: process.env.SMTP_PASS!
-      }
+      auth: { user: process.env.SMTP_USER!, pass: process.env.SMTP_PASS! }
     });
 
     const info = await transporter.sendMail({
@@ -23,7 +20,8 @@ export async function POST() {
     });
 
     return NextResponse.json({ ok: true, messageId: info.messageId });
-  } catch (e: any) {
-    return NextResponse.json({ ok: false, error: e.message }, { status: 500 });
+  } catch (e: unknown) {
+    const message = e instanceof Error ? e.message : String(e);
+    return NextResponse.json({ ok: false, error: message }, { status: 500 });
   }
 }
